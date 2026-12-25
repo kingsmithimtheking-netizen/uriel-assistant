@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <title>Uriel — Personal AI</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">U</div><div><b>URIEL</b><small>PERSONAL AI</small></div></div>
+      <button id="newChat" class="new-chat">＋ New conversation</button>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav active" data-view="assistant">◈ Assistant</button>
+      <button class="nav" data-view="memory">▤ Memory</button>
+      <button class="nav" data-view="settings">⚙ Settings</button>
+      <div class="side-bottom"><span class="online-dot"></span> AI connection ready to test</div>
+    </aside>
+    <main class="main">
+      <header><button id="menu" class="menu">☰</button><div><b id="topTitle">Assistant</b><small id="status">Phase 2 · AI connection</small></div><div class="avatar">U</div></header>
+      <section id="assistantView" class="view assistant-view">
+        <div class="hero">
+          <div class="orb"><span></span></div>
+          <div class="eyebrow">YOUR PERSONAL ASSISTANT</div>
+          <h1>Good day. I'm Uriel.</h1>
+          <p>Your calm, capable AI assistant.</p>
+          <div class="chips"><button class="chip" data-prompt="What can you help me with?">✧ What can you do?</button><button class="chip" data-prompt="Explain how your AI connection works.">⌁ How do you work?</button></div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <div class="composer-wrap">
+          <div class="composer"><textarea id="prompt" rows="1" placeholder="Message Uriel..."></textarea><button id="send" aria-label="Send">➤</button></div>
+          <div class="fineprint">Uriel can make mistakes. Check important information.</div>
+        </div>
+      </section>
+      <section id="memoryView" class="view panel-view hidden">
+        <div class="panel-card"><div class="eyebrow">PERSONAL KNOWLEDGE</div><h1>Uriel's Memory</h1><p>Phase 2 keeps this demo's saved notes on this device only. Cloud sync will be added separately.</p><div class="memory-add"><input id="memoryInput" placeholder="Add a note to remember on this device"><button id="saveMemory">Save</button></div><div id="memoryList"></div></div>
+      </section>
+      <section id="settingsView" class="view panel-view hidden">
+        <div class="panel-card"><div class="eyebrow">PREFERENCES</div><h1>Assistant Settings</h1><label class="setting">Assistant name<input id="assistantName" value="Uriel"></label><label class="setting check"><input id="voiceOn" type="checkbox" checked> Read replies aloud when supported</label><label class="setting">Speech voice<select id="voiceChoice"><option value="">Device default</option></select></label><p class="note">Available voices depend on your Android device and browser. A deep voice is not guaranteed.</p></div>
+      </section>
+      <div id="toast" class="toast"></div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
